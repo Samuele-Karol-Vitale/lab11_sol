@@ -43,7 +43,8 @@ public final class LambdaFilter extends JFrame {
          */
         IDENTITY("No modifications", Function.identity()),
         LOWERCASE("Convert to lowercase", String::toLowerCase),
-        COUNTCHARTS("Count the number of chars", s -> Long.toString(s.length()));
+        COUNTCHARTS("Count the number of chars", s -> Long.toString(s.length())),
+        COUNTLINES("Count the number of lines", s -> Long.toString(s.lines().count()));
 
         private final String commandName;
         private final Function<String, String> fun;
