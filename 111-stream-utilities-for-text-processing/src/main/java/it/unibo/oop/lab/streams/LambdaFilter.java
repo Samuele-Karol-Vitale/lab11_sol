@@ -9,6 +9,7 @@ import java.awt.Toolkit;
 import java.io.Serial;
 import java.util.Objects;
 import java.util.function.Function;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import javax.swing.BorderFactory;
@@ -44,12 +45,22 @@ public final class LambdaFilter extends JFrame {
          */
         IDENTITY("No modifications", Function.identity()),
         LOWERCASE("Convert to lowercase", String::toLowerCase),
-        COUNTCHARTS("Count the number of chars", s -> Long.toString(s.length())),
+        COUNTCHARTS("Count the number of chars", s -> Integer.toString(s.length())),
         COUNTLINES("Count the number of lines", s -> Long.toString(s.lines().count())),
         ALPHABETICALWORDLISTER("List all the words in alphabetical order", s -> 
-            Stream.of(s.split("[,\\.\\s]"))
+            wordStream(s)
             .sorted()
-            .reduce("", (concat, word) -> concat + "," + word));
+            .reduce("", (concat, word) -> concat + "," + word)),
+        COUNTWORDS("Write the count for each word", s -> 
+            wordStream(s)
+            .collect(
+                Collectors.groupingBy(
+                    Function.identity(),
+                    Collectors.counting()))
+            .entrySet()
+            .stream()
+            .map(e -> e.getKey() + " -> " + e.getValue())
+            .collect(Collectors.joining(" ")));
 
         private final String commandName;
         private final Function<String, String> fun;
@@ -66,6 +77,11 @@ public final class LambdaFilter extends JFrame {
 
         String translate(final String s) {
             return fun.apply(s);
+        }
+
+        private static Stream<String> wordStream(final String words) {
+            final String separators = "[,\\.\\s]";
+            return Stream.of(words.split(separators)).filter(s -> !s.isBlank());
         }
     }
 
