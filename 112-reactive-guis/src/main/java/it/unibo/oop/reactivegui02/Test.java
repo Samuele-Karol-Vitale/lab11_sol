@@ -1,5 +1,7 @@
 package it.unibo.oop.reactivegui02;
 
+import javax.swing.SwingUtilities;
+
 /**
  * Exercise on a reactive GUI.
  */
@@ -36,6 +38,6 @@ public final class Test {
      * Main method to start the GUI.
      */
     public static void main() {
-        new ConcurrentGUI();
+        SwingUtilities.invokeLater(ConcurrentGUI::new);
     }
 }
