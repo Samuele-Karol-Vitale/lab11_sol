@@ -32,7 +32,7 @@ public final class AnotherConcurrentGUI extends JFrame {
     private final JLabel display = new JLabel();
 
     /**
-     * Builds a new CGUI as in reactivegui02.png.
+     * Builds a new CGUI as in reactivegui03.png.
      */
     public AnotherConcurrentGUI() {
         super();
@@ -43,7 +43,7 @@ public final class AnotherConcurrentGUI extends JFrame {
         final JButton stopButton = new JButton(STOP_BUTTON_TEXT);
         final ExecutorService buttonExecutor = Executors.newFixedThreadPool(THREAD_NUM_REACTIVE_UI);
         final CounterAgent cAgent = new CounterAgent();
-            final Runnable stopProcedure = () -> {
+        final Runnable stopProcedure = () -> {
             cAgent.stop();
             buttonExecutor.shutdown();
             upButton.setEnabled(false);
