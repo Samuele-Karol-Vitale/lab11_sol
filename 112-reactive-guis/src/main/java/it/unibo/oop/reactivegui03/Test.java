@@ -1,5 +1,7 @@
 package it.unibo.oop.reactivegui03;
 
+import javax.swing.SwingUtilities;
+
 /**
  * Third reactive GUI.
  *
@@ -25,6 +27,6 @@ public final class Test {
      * Main method to start the GUI.
      */
     public static void main() {
-        new AnotherConcurrentGUI();
+        SwingUtilities.invokeLater(AnotherConcurrentGUI::new);
     }
 }
